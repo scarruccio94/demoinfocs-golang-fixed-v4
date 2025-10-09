@@ -1,5 +1,7 @@
 package sendtables2
 
+import "fmt"
+
 type fieldState struct {
 	state []interface{}
 }
@@ -33,8 +35,21 @@ func (s *fieldState) set(fp *fieldPath, v interface{}) {
 	x := s
 	z := 0
 
+	// Maximum size limit to prevent memory leaks from corrupted demo data
+	const maxFieldStateSize = 5120
+
 	for i := 0; i <= fp.last; i++ {
 		z = fp.path[i]
+
+		// Block excessively large indices that indicate corrupted data
+		if z >= maxFieldStateSize {
+			fmt.Printf("[ERROR] fieldState.set: Blocked z=%d (exceeds max %d)\n", z, maxFieldStateSize)
+			return
+		}
+
+		if z > 4500 {
+			fmt.Printf("[WARN] fieldState.set: Large z=%d detected\n", z)
+		}
 
 		if y := len(x.state); y <= z {
 			newCap := max(z+2, y*2)
