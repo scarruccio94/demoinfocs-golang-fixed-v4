@@ -1,4 +1,4 @@
-module github.com/markus-wa/demoinfocs-golang/v4
+module github.com/scarruccio94/demoinfocs-golang-fixed-v4
 
 require (
 	github.com/andygrunwald/vdf v1.1.0
