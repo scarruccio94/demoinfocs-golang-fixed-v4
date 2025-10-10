@@ -344,7 +344,9 @@ func (p *parser) handleDemoPacket(pack *msgs2.CDemoPacket) {
 		}
 
 		if msgCreator == nil {
-			panic(fmt.Errorf("unknown message type %d", m.t))
+			// Skip unknown message types instead of panicking
+			// This allows parsing to continue even with newer demo formats
+			continue
 		}
 
 		msg := msgCreator()

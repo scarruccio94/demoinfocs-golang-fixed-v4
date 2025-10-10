@@ -392,6 +392,9 @@ func (e *Entity) GetIndex() int32 {
 
 // FindEntity finds a given Entity by index
 func (p *Parser) FindEntity(index int32) *Entity {
+	if index < 0 || int(index) >= len(p.entities) {
+		return nil
+	}
 	return p.entities[index]
 }
 
@@ -553,7 +556,8 @@ func (p *Parser) OnPacketEntities(m *msgs2.CSVCMsg_PacketEntities) error {
 
 				e = p.entities[index]
 				if e == nil {
-					_panicf("unable to find existing entity %d", index)
+					// Skip missing entity - might be from corrupted demo data
+					continue
 				}
 
 				op = st.EntityOpUpdated
@@ -567,7 +571,8 @@ func (p *Parser) OnPacketEntities(m *msgs2.CSVCMsg_PacketEntities) error {
 		} else {
 			e = p.entities[index]
 			if e == nil {
-				_panicf("unable to find existing entity %d", index)
+				// Skip missing entity - might be from corrupted demo data
+				continue
 			}
 
 			if !e.active {
