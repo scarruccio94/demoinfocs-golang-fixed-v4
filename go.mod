@@ -5,6 +5,7 @@ require (
 	github.com/golang/geo v0.0.0-20230421003525-6adc56603217
 	github.com/golang/snappy v0.0.4
 	github.com/llgcode/draw2d v0.0.0-20230723155556-e595d7c7e75e
+	github.com/markus-wa/demoinfocs-golang/v4 v4.4.0
 	github.com/markus-wa/go-heatmap/v2 v2.0.0
 	github.com/markus-wa/go-unassert v0.1.3
 	github.com/markus-wa/gobitread v0.2.4
@@ -16,7 +17,7 @@ require (
 	github.com/samber/lo v1.47.0
 	github.com/stretchr/testify v1.10.0
 	golang.org/x/exp v0.0.0-20230817173708-d852ddb80c63
-	google.golang.org/protobuf v1.36.4
+	google.golang.org/protobuf v1.36.11
 )
 
 require (
@@ -29,4 +30,4 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
 
-go 1.21
+go 1.23
